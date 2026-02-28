@@ -1,0 +1,574 @@
+/* ============================================================
+   Floating Action Button
+   ============================================================ */
+.ux-fab-container {
+  position: absolute;
+  bottom: 28px;
+  right: 28px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.ux-fab-main {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b2b, #e85520);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(255,107,43,0.4);
+  transition: all 0.3s;
+  z-index: 91;
+}
+
+.ux-fab-main:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(255,107,43,0.5);
+}
+
+.ux-fab-main.open {
+  background: #333;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.ux-fab-icon {
+  font-size: 24px;
+  color: #fff;
+  transition: transform 0.3s;
+  line-height: 1;
+}
+
+.ux-fab-main.open .ux-fab-icon {
+  transform: rotate(45deg);
+}
+
+.ux-fab-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fabSlideUp 0.25s ease;
+}
+
+.ux-fab-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  background: #fff;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  font-size: 14px;
+  white-space: nowrap;
+  transition: transform 0.2s;
+  animation: fabItemIn 0.2s ease backwards;
+}
+
+.ux-fab-action:hover {
+  transform: translateX(-4px);
+}
+
+.ux-fab-action-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+}
+
+@keyframes fabSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fabItemIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   Keyboard Shortcuts
+   ============================================================ */
+.ux-kbd-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 6px 14px;
+  background: rgba(0,0,0,0.75);
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  border-radius: 20px;
+  z-index: 80;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s;
+  font-family: 'Inter', sans-serif;
+}
+
+.ux-kbd-badge:hover {
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+}
+
+.ux-kbd-badge kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  margin: 0 2px;
+}
+
+.ux-kbd-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.ux-kbd-modal {
+  background: #1e1e2e;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  width: 340px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: modalIn 0.25s ease;
+}
+
+.ux-kbd-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.ux-kbd-modal-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ux-kbd-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.ux-kbd-list {
+  padding: 14px 20px;
+}
+
+.ux-kbd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.ux-kbd-item:last-child {
+  border-bottom: none;
+}
+
+.ux-kbd-item kbd {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  min-width: 32px;
+  text-align: center;
+}
+
+.ux-kbd-item span {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   Back to Top
+   ============================================================ */
+.ux-btt {
+  position: absolute;
+  bottom: 90px;
+  right: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.ux-btt.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ux-btt:hover {
+  background: rgba(255,107,43,0.8);
+}
+
+/* ============================================================
+   Sticky Navbar
+   ============================================================ */
+.ux-sticky-nav {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 20px;
+  background: rgba(15,15,25,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 95;
+  transition: transform 0.35s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.ux-sticky-nav.hidden {
+  transform: translateY(-100%);
+}
+
+.ux-sticky-nav.visible {
+  transform: translateY(0);
+}
+
+.ux-sticky-nav-logo {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ux-sticky-nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.ux-sticky-nav-link {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.ux-sticky-nav-link:hover {
+  color: #ff6b2b;
+}
+
+/* ============================================================
+   Breadcrumb
+   ============================================================ */
+.ux-breadcrumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 16px;
+  background: rgba(0,0,0,0.04);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  z-index: 50;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+}
+
+.ux-breadcrumb-sep {
+  margin: 0 8px;
+  color: rgba(0,0,0,0.3);
+}
+
+.ux-breadcrumb-link {
+  color: rgba(0,0,0,0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.ux-breadcrumb-link:hover {
+  color: #ff6b2b;
+}
+
+.ux-breadcrumb-link.current {
+  color: rgba(0,0,0,0.75);
+  font-weight: 500;
+}
+
+/* ============================================================
+   Accessibility Boost
+   ============================================================ */
+.ux-a11y-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(0,0,0,0.8);
+  border-radius: 20px;
+  z-index: 96;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  font-family: 'Inter', sans-serif;
+}
+
+.ux-a11y-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  margin-right: 4px;
+}
+
+.ux-a11y-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.ux-a11y-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* Accessibility boost class applied to viewport */
+.a11y-boost {
+  font-size: 17px !important;
+}
+
+.a11y-boost *:focus {
+  outline: 3px solid #ff6b2b !important;
+  outline-offset: 2px !important;
+}
+
+.a11y-boost a,
+.a11y-boost button {
+  text-decoration: underline !important;
+}
+
+/* ============================================================
+   Dark Mode Toggle
+   ============================================================ */
+.ux-darkmode-toggle {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 10px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  cursor: pointer;
+  z-index: 96;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.ux-darkmode-toggle:hover {
+  background: rgba(0, 0, 0, 0.85);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ux-darkmode-toggle.dark {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.ux-darkmode-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ux-darkmode-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.ux-darkmode-toggle.dark .ux-darkmode-label {
+  color: #333;
+}
+
+/* Dark mode viewport effect */
+.dark-mode-active {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+.dark-mode-active img,
+.dark-mode-active video,
+.dark-mode-active svg {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ============================================================
+   Reading Progress Bar
+   ============================================================ */
+.ux-reading-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.06);
+  z-index: 97;
+}
+
+.ux-reading-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b2b, #ff8f5e);
+  border-radius: 0 2px 2px 0;
+  transition: width 0.15s ease;
+  box-shadow: 0 0 8px rgba(255, 107, 43, 0.3);
+}
+
+/* ============================================================
+   Smart Tooltips
+   ============================================================ */
+.ux-tooltips-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(0, 0, 0, 0.8);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  border-radius: 20px;
+  z-index: 80;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  animation: fadeInUp 0.3s ease;
+}
+
+.ux-tooltips-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4caf50;
+  animation: tooltipDotPulse 2s ease infinite;
+}
+
+@keyframes tooltipDotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Smart tooltip hover effects on viewport elements */
+.smart-tooltips-active a,
+.smart-tooltips-active button:not(.ux-fab-main):not(.ux-fab-action):not(.ux-a11y-btn):not(.ux-btt):not(.ux-darkmode-toggle) {
+  position: relative;
+}
+
+.smart-tooltips-active a:hover,
+.smart-tooltips-active button:not(.ux-fab-main):not(.ux-fab-action):not(.ux-a11y-btn):not(.ux-btt):not(.ux-darkmode-toggle):hover {
+  outline: 2px dashed rgba(255, 107, 43, 0.6) !important;
+  outline-offset: 3px !important;
+}
+
+.smart-tooltips-active a::after {
+  content: '🔗 Link';
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: #1a1a2e;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1000;
+  transition: transform 0.15s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.smart-tooltips-active a:hover::after {
+  transform: translateX(-50%) scale(1);
+}
+
+/* ============================================================
+   Estimated Read Time
+   ============================================================ */
+.ux-readtime-badge {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  background: rgba(0, 0, 0, 0.7);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  border-radius: 16px;
+  z-index: 80;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: fadeInUp 0.3s ease;
+}
+
+.ux-readtime-icon {
+  font-size: 13px;
+}

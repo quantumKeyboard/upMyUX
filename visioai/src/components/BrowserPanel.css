@@ -1,0 +1,173 @@
+.browser-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 16px 8px;
+  overflow: hidden;
+}
+
+/* Browser Chrome */
+.browser-chrome {
+  background: #1e1e2e;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.browser-chrome-top {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px 0;
+  background: #252536;
+  gap: 10px;
+}
+
+.browser-dots {
+  display: flex;
+  gap: 7px;
+  padding-right: 4px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.red { background: #ff5f57; }
+.dot.yellow { background: #febc2e; }
+.dot.green { background: #28c840; }
+
+.browser-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #1e1e2e;
+  border-radius: 8px 8px 0 0;
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  max-width: 200px;
+}
+
+.browser-tab-icon {
+  font-size: 12px;
+}
+
+.browser-tab-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser-tab-close {
+  color: rgba(255,255,255,0.3);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.browser-tab-spacer {
+  flex: 1;
+}
+
+.browser-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+  background: #1e1e2e;
+}
+
+.browser-nav-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.browser-nav-btn {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: rgba(255,255,255,0.45);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.browser-nav-btn:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.browser-nav-btn.refresh {
+  font-size: 18px;
+}
+
+.browser-url-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.browser-url-lock {
+  font-size: 11px;
+}
+
+.browser-url-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  font-family: 'Inter', sans-serif;
+}
+
+.browser-extra-btns {
+  display: flex;
+  gap: 2px;
+}
+
+/* Browser Viewport */
+.browser-viewport {
+  flex: 1;
+  background: #fff;
+  border-radius: 0 0 12px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Scan Line Animation */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff6b2b, #ff6b2b, transparent);
+  box-shadow: 0 0 15px #ff6b2b, 0 0 30px rgba(255,107,43,0.3);
+  z-index: 100;
+  animation: scanDown 1s ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes scanDown {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}

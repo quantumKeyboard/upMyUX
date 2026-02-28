@@ -1,0 +1,257 @@
+.transform-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.transform-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  animation: overlayFadeIn 0.3s ease;
+}
+
+.phase-complete .transform-backdrop {
+  animation: overlayFadeOut 0.8s ease forwards;
+}
+
+.transform-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scan Line */
+.transform-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff6b2b, #ff6b2b, transparent);
+  box-shadow: 0 0 15px #ff6b2b, 0 0 30px rgba(255, 107, 43, 0.3);
+  z-index: 2;
+  animation: scanDown 1.5s ease-in-out infinite;
+}
+
+/* Phase Info Box */
+.transform-phase-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 32px 40px;
+  background: rgba(18, 18, 31, 0.95);
+  border: 1px solid rgba(255, 107, 43, 0.25);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 107, 43, 0.08);
+  animation: phaseIn 0.3s ease;
+  min-width: 260px;
+}
+
+.transform-phase-info.complete {
+  border-color: rgba(76, 175, 80, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(76, 175, 80, 0.08);
+}
+
+.transform-phase-text {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.transform-phase-text.success {
+  color: #4caf50;
+}
+
+.transform-phase-sub {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Spinner */
+.transform-spinner {
+  width: 44px;
+  height: 44px;
+}
+
+.spinner-ring {
+  width: 100%;
+  height: 100%;
+  border: 3px solid rgba(255, 107, 43, 0.15);
+  border-top-color: #ff6b2b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Brain icon */
+.transform-brain-icon {
+  font-size: 40px;
+  animation: pulse 1s ease infinite;
+}
+
+/* Progress bar */
+.transform-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 200px;
+}
+
+.transform-progress-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.transform-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b2b, #ff8f5e);
+  border-radius: 3px;
+  transition: width 0.05s linear;
+  box-shadow: 0 0 10px rgba(255, 107, 43, 0.4);
+}
+
+.transform-progress-pct {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Stats */
+.transform-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.transform-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+}
+
+.stat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.stat-dot.blue { background: #4299e1; }
+.stat-dot.purple { background: #b794f4; }
+.stat-dot.green { background: #48bb78; }
+
+/* Apply Ripple */
+.transform-apply-ripple {
+  width: 60px;
+  height: 60px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ripple-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 107, 43, 0.4);
+  border-radius: 50%;
+  animation: ripple 1.2s ease infinite;
+}
+
+.ripple-ring.r2 { animation-delay: 0.2s; }
+.ripple-ring.r3 { animation-delay: 0.4s; }
+
+.ripple-icon {
+  font-size: 24px;
+  z-index: 1;
+  animation: pulse 0.6s ease infinite;
+}
+
+/* Checkmark */
+.transform-checkmark {
+  width: 52px;
+  height: 52px;
+  animation: scaleIn 0.4s ease;
+}
+
+.transform-checkmark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.transform-checkmark circle {
+  stroke-dasharray: 157;
+  stroke-dashoffset: 157;
+  animation: drawCircle 0.4s ease forwards;
+}
+
+.transform-checkmark path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheck 0.3s 0.2s ease forwards;
+}
+
+/* ===== Animations ===== */
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes scanDown {
+  0% { top: 0; opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes phaseIn {
+  from { opacity: 0; transform: scale(0.9) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes drawCircle {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
